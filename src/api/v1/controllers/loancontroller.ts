@@ -89,3 +89,29 @@ export const reviewLoan = async (
         next(error);
     }
 };
+
+/**
+* approve loan application
+* @param req - The express Request
+* @param res  - The express Response
+* @param next - The express middleware chaining function
+*/
+export const approveLoan = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        res.status(HTTP_STATUS.OK).json({
+            success: true,
+            message: 'loan application approved successfully',
+            data: {
+                id: '1',
+                status: 'approved',
+                verificifation: 'everything is good to approve loan',
+            },
+        });
+    } catch (error: unknown) {
+        next(error);
+    }
+};
