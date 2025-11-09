@@ -2,10 +2,20 @@
 import express, { Express, Request, Response} from "express";
 import loanRoutes from "../src/api/v1/routes/loanRoutes"
 import errorHandler from "./api/v1/middleware/errorHandler";
+import {
+    accessLogger,
+    errorLogger,
+    consoleLogger,
+} from "./api/v1/middleware/logger";
  
 //initialize the exopress application
 const app: Express = express();
  
+
+// middleware start
+app.use(accessLogger);
+app.use(errorLogger);
+app.use(consoleLogger);
  
 app.get("/test", (req: Request, res: Response) => {
     res.send("Hello World");
