@@ -54,9 +54,35 @@ export const createLoan = async (
             message: "loan application created successfully.",
             data: {
                 id: '3',
-                name: 'jass',
+                name: 'sukh',
                 amount: 20000,
                 applicationStatus: 'pending',
+            },
+        });
+    } catch (error: unknown) {
+        next(error);
+    }
+};
+
+/**
+* loan application review
+* @param req - The express Request
+* @param res  - The express Response
+* @param next - The express middleware chaining function
+*/
+export const reviewLoan = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+): Promise<void> => {
+    try {
+        res.status(HTTP_STATUS.OK).json({
+            success: true,
+            message: 'loan application reviewed successfully.',
+            data: {
+                id: '1',
+                status: 'pending',
+                verification: 'verfied',
             },
         });
     } catch (error: unknown) {
