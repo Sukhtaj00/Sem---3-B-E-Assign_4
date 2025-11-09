@@ -1,7 +1,7 @@
-import { Router } from 'express';
+import express, { Router } from 'express';
 import * as loanController from '../controllers/loancontroller';
  
-const router = Router();
+const router: Router = express.Router();
  
 // POST /api/v1/loans - Create loan (user)
 router.post('/', loanController.createLoan);
