@@ -23,7 +23,7 @@ app.get("/test", (req: Request, res: Response) => {
     res.send("Hello World");
 });
  
-app.use('api/v1/loans', loanRoutes)
+app.use('/api/v1/loans', loanRoutes)
 
 
 app.use("/api/v1/users", userRoutes);
